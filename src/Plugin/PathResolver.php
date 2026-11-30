@@ -88,7 +88,7 @@ class PathResolver implements PathResolverInterface
         if ($pluginIgnores) {
             $ignores = \array_merge(
                 $ignores,
-                \array_filter($pluginIgnores, fn($item) => !empty($item))
+                \array_filter($pluginIgnores, fn ($item) => !empty($item))
             );
         }
 
@@ -219,7 +219,7 @@ class PathResolver implements PathResolverInterface
             if ($buildSettingsIgnores) {
                 $this->buildIgnores = \array_filter(
                     $buildSettingsIgnores,
-                    fn(string $item) => !empty($item)
+                    fn (string $item) => !empty($item)
                 );
             }
         }

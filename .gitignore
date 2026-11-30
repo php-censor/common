@@ -5,6 +5,7 @@
 
 /.php-cs-fixer.cache
 /.phpunit.result.cache
+/.phpunit.cache
 
 /tests/var/log/*.log
 /tests/var/coverage
