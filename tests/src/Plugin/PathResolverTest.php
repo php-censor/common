@@ -9,23 +9,23 @@ use PHPCensor\Common\Build\BuildLoggerInterface;
 use PHPCensor\Common\Plugin\PathResolver;
 use PHPCensor\Common\Plugin\PathResolverInterface;
 use PHPCensor\Common\VariableInterpolatorInterface;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 class PathResolverTest extends TestCase
 {
     /**
-     * @var BuildInterface|MockObject
+     * @var BuildInterface|Stub
      */
     private $build;
 
     /**
-     * @var BuildLoggerInterface|MockObject
+     * @var BuildLoggerInterface|Stub
      */
     private $buildLogger;
 
     /**
-     * @var MockObject|VariableInterpolatorInterface
+     * @var Stub|VariableInterpolatorInterface
      */
     private $variableInterpolator;
 
@@ -54,14 +54,14 @@ class PathResolverTest extends TestCase
             '/\\'
         ) . '/';
 
-        $this->build = $this->createMock(BuildInterface::class);
+        $this->build = $this->createStub(BuildInterface::class);
         $this->build
             ->method('getBuildPath')
             ->willReturn($this->buildPath);
 
-        $this->buildLogger = $this->createMock(BuildLoggerInterface::class);
+        $this->buildLogger = $this->createStub(BuildLoggerInterface::class);
 
-        $this->variableInterpolator = $this->createMock(VariableInterpolatorInterface::class);
+        $this->variableInterpolator = $this->createStub(VariableInterpolatorInterface::class);
         $this->variableInterpolator
             ->method('interpolate')
             ->willReturnArgument(0);

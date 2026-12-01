@@ -15,7 +15,7 @@ use PHPCensor\Common\Plugin\PathResolverInterface;
 use PHPCensor\Common\Plugin\Plugin;
 use PHPCensor\Common\Project\ProjectInterface;
 use PHPCensor\Common\VariableInterpolatorInterface;
-use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 
@@ -101,52 +101,52 @@ class SimplePluginWithBinaryNames extends SimplePlugin
 class PluginTest extends TestCase
 {
     /**
-     * @var BuildInterface|MockObject
+     * @var BuildInterface|Stub
      */
     private $build;
 
     /**
-     * @var MockObject|ProjectInterface
+     * @var ProjectInterface|Stub
      */
     private $project;
 
     /**
-     * @var ApplicationInterface|MockObject
+     * @var ApplicationInterface|Stub
      */
     private $application;
 
     /**
-     * @var BuildLoggerInterface|MockObject
+     * @var BuildLoggerInterface|Stub
      */
     private $buildLogger;
 
     /**
-     * @var BuildErrorWriterInterface|MockObject
+     * @var BuildErrorWriterInterface|Stub
      */
     private $buildErrorWriter;
 
     /**
-     * @var BuildMetaWriterInterface|MockObject
+     * @var BuildMetaWriterInterface|Stub
      */
     private $buildMetaWriter;
 
     /**
-     * @var CommandExecutorInterface|MockObject
+     * @var CommandExecutorInterface|Stub
      */
     private $commandExecutor;
 
     /**
-     * @var MockObject|VariableInterpolatorInterface
+     * @var Stub|VariableInterpolatorInterface
      */
     private $variableInterpolator;
 
     /**
-     * @var MockObject|PathResolverInterface
+     * @var PathResolverInterface|Stub
      */
     private $pathResolver;
 
     /**
-     * @var ContainerInterface|MockObject
+     * @var ContainerInterface|Stub
      */
     private $container;
 
@@ -161,28 +161,28 @@ class PluginTest extends TestCase
             '/\\'
         ) . '/';
 
-        $this->build = $this->createMock(BuildInterface::class);
+        $this->build = $this->createStub(BuildInterface::class);
         $this->build
             ->method('getBuildPath')
             ->willReturn($this->buildPath);
 
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([]);
 
-        $this->variableInterpolator = $this->createMock(VariableInterpolatorInterface::class);
+        $this->variableInterpolator = $this->createStub(VariableInterpolatorInterface::class);
         $this->variableInterpolator
             ->method('interpolate')
-            ->willReturnCallback(fn($string) => \str_replace(['%BUILD_PATH%'], $this->buildPath, (string) $string));
+            ->willReturnCallback(fn ($string) => \str_replace(['%BUILD_PATH%'], $this->buildPath, (string) $string));
 
-        $this->buildLogger      = $this->createMock(BuildLoggerInterface::class);
-        $this->buildErrorWriter = $this->createMock(BuildErrorWriterInterface::class);
-        $this->buildMetaWriter  = $this->createMock(BuildMetaWriterInterface::class);
-        $this->commandExecutor  = $this->createMock(CommandExecutorInterface::class);
-        $this->pathResolver     = $this->createMock(PathResolverInterface::class);
-        $this->application      = $this->createMock(ApplicationInterface::class);
-        $this->container        = $this->createMock(ContainerInterface::class);
+        $this->buildLogger      = $this->createStub(BuildLoggerInterface::class);
+        $this->buildErrorWriter = $this->createStub(BuildErrorWriterInterface::class);
+        $this->buildMetaWriter  = $this->createStub(BuildMetaWriterInterface::class);
+        $this->commandExecutor  = $this->createStub(CommandExecutorInterface::class);
+        $this->pathResolver     = $this->createStub(PathResolverInterface::class);
+        $this->application      = $this->createStub(ApplicationInterface::class);
+        $this->container        = $this->createStub(ContainerInterface::class);
     }
 
     public function testConstructSuccess(): void
@@ -223,7 +223,7 @@ class PluginTest extends TestCase
 
         $this->assertEquals([], $plugin->getBuildSettings()->all());
 
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -248,7 +248,7 @@ class PluginTest extends TestCase
 
     public function testConstructSuccessWithAlternativeBuildSettings(): void
     {
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -300,7 +300,7 @@ class PluginTest extends TestCase
 
         $this->assertEquals([], $plugin->getOptions()->all());
 
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -325,7 +325,7 @@ class PluginTest extends TestCase
 
     public function testConstructSuccessWithAlternativePluginOptions(): void
     {
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -361,7 +361,7 @@ class PluginTest extends TestCase
             ],
         ], $plugin->getOptions()->all());
 
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -430,7 +430,7 @@ class PluginTest extends TestCase
 
     public function testConstructSuccessWithBinaryNamesString(): void
     {
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -458,7 +458,7 @@ class PluginTest extends TestCase
             'executable.phar',
         ], $plugin->getBinaryNames());
 
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -488,7 +488,7 @@ class PluginTest extends TestCase
 
     public function testConstructSuccessWithBinaryNamesArray(): void
     {
-        $this->project = $this->createMock(ProjectInterface::class);
+        $this->project = $this->createStub(ProjectInterface::class);
         $this->project
             ->method('getBuildConfig')
             ->willReturn([
@@ -543,7 +543,7 @@ class PluginTest extends TestCase
 
     public function testGetArtifactPath(): void
     {
-        $this->application = $this->createMock(ApplicationInterface::class);
+        $this->application = $this->createStub(ApplicationInterface::class);
         $this->application
             ->method('getArtifactsPath')
             ->willReturn('/var/www/php-censor.localhost/public/artifacts/');
@@ -578,7 +578,7 @@ class PluginTest extends TestCase
 
     public function testGetArtifactPathForBranch(): void
     {
-        $this->application = $this->createMock(ApplicationInterface::class);
+        $this->application = $this->createStub(ApplicationInterface::class);
         $this->application
             ->method('getArtifactsPath')
             ->willReturn('/var/www/php-censor.localhost/public/artifacts/');
@@ -613,7 +613,7 @@ class PluginTest extends TestCase
 
     public function testGetArtifactLink(): void
     {
-        $this->application = $this->createMock(ApplicationInterface::class);
+        $this->application = $this->createStub(ApplicationInterface::class);
         $this->application
             ->method('getArtifactsLink')
             ->willReturn('https://php-censor.localhost/artifacts/');
@@ -648,7 +648,7 @@ class PluginTest extends TestCase
 
     public function testGetArtifactLinkForBranch(): void
     {
-        $this->application = $this->createMock(ApplicationInterface::class);
+        $this->application = $this->createStub(ApplicationInterface::class);
         $this->application
             ->method('getArtifactsLink')
             ->willReturn('https://php-censor.localhost/artifacts/');

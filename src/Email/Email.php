@@ -21,7 +21,7 @@ class Email implements EmailInterface
     public function addEmailTo(string $email, ?string $name = null): self
     {
         $this->emailsTo[] = $name
-            ? "${name} <${email}>"
+            ? "{$name} <{$email}>"
             : $email;
 
         return $this;
@@ -51,7 +51,7 @@ class Email implements EmailInterface
     public function addCarbonCopyEmail(string $email, ?string $name = null): self
     {
         $this->carbonCopyEmails[] = $name
-            ? "${name} <${email}>"
+            ? "{$name} <{$email}>"
             : $email;
 
         return $this;
